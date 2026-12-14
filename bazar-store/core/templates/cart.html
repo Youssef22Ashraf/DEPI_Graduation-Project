@@ -1,0 +1,35 @@
+{% extends "store_base.html" %}
+{% block content %}
+<section class="page-intro">
+  <p class="eyebrow">Your selection</p>
+  <h1>Your cart</h1>
+  <p>Review your books, then place an order. Prices and stock are checked again when you submit.</p>
+</section>
+<section class="cart-layout">
+  <div class="cart-panel">
+    <div class="section-heading"><h2>Books in your cart</h2></div>
+    <div id="cart-lines" class="cart-lines" aria-live="polite"><p>Loading your cart…</p></div>
+    <div class="cart-total-row"><span>Subtotal</span><strong id="cart-subtotal">$0.00</strong></div>
+    <p class="payment-note">A 15% category discount is applied when your order contains two or more books from the same subject. Final pricing is calculated by the server.</p>
+  </div>
+  <form id="checkout-form" class="checkout-panel">
+    <p class="eyebrow">Delivery details</p>
+    <h2>Place your order</h2>
+    <label for="customer-email">Email for order history</label>
+    <input id="customer-email" name="customer_email" type="email" autocomplete="email" maxlength="254" required>
+    <label for="shipping-address">Shipping address</label>
+    <textarea id="shipping-address" name="shipping_address" rows="3" maxlength="500" autocomplete="street-address" required></textarea>
+    <label for="phone-number">Phone <span class="optional">(optional)</span></label>
+    <input id="phone-number" name="phone_number" type="tel" maxlength="32" autocomplete="tel">
+    <label for="payment-method">Payment method</label>
+    <select id="payment-method" name="payment_method" required>
+      <option value="">Choose a method</option>
+      <option value="cash_on_delivery">Cash on delivery</option>
+      <option value="bank_transfer">Bank transfer</option>
+    </select>
+    <p class="payment-note">No online payment is taken on this site. Your order and payment preference are saved for offline fulfilment.</p>
+    <button class="primary-button checkout-button" type="submit" id="checkout-submit" disabled>Place order</button>
+    <p id="checkout-message" class="form-message" role="status" aria-live="polite"></p>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "store_base.html" %}
+{% block content %}
+<section class="page-intro">
+  <p class="eyebrow">Your Bazar orders</p>
+  <h1>Order history</h1>
+  <p>Enter the checkout email and the order number from your confirmation. Both are required to view an order.</p>
+</section>
+<section class="orders-panel">
+  <form id="orders-form" class="orders-search">
+    <label for="orders-email">Email address<input id="orders-email" name="email" type="email" maxlength="254" autocomplete="email" value="{{ initial_email }}" required></label>
+    <label for="orders-id">Order number<input id="orders-id" name="order_id" type="text" maxlength="40" placeholder="ORD-…" autocomplete="off" required></label>
+    <button class="primary-button" type="submit">Find order</button>
+  </form>
+  <div id="orders-results" class="orders-results" role="region" aria-live="polite" aria-label="Order search results"></div>
+</section>
+{% endblock %}

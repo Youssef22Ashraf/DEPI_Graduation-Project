@@ -1,0 +1,9 @@
+{% extends "store_base.html" %}
+{% block content %}
+<section class="page-intro not-found">
+  <p class="eyebrow">A missing page</p>
+  <h1>We couldn’t find that book.</h1>
+  <p>The title may have moved or the link may be out of date.</p>
+  <a class="primary-button" href="{{ url_for('index') }}">Browse all books</a>
+</section>
+{% endblock %}

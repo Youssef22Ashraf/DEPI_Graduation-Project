@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse technical and academic books at Bazar, a thoughtful bookstore for curious readers.">
+  <title>{{ page_title }} | Bazar Books</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/storefront.css') }}">
+  <script defer src="{{ url_for('static', filename='js/storefront.js') }}"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ url_for('index') }}" aria-label="Bazar Books home">bazar<span>.books</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="{{ url_for('index') }}" {% if active_nav == 'browse' %}aria-current="page"{% endif %}>Browse</a>
+      {% for item in categories[:3] %}
+        <a href="{{ url_for('category_page', category_slug=item.slug) }}" {% if active_nav == item.slug %}aria-current="page"{% endif %}>{{ item.name }}</a>
+      {% endfor %}
+      <a href="{{ url_for('cart_page') }}" {% if active_nav == 'cart' %}aria-current="page"{% endif %}>Cart <span class="cart-count" id="cart-count" aria-label="0 items in cart">0</span></a>
+      <a href="{{ url_for('orders_page') }}" {% if active_nav == 'orders' %}aria-current="page"{% endif %}>Order history</a>
+    </nav>
+  </header>
+  <main id="main-content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <a class="brand brand-footer" href="{{ url_for('index') }}">bazar<span>.books</span></a>
+    <p>Good books for people who like to understand how things work.</p>
+    <a href="{{ url_for('orders_page') }}">Find an order</a>
+    <p class="creator-credit">Built by <a href="https://portfolio-five-rosy-60.vercel.app" target="_blank" rel="noopener noreferrer">Eng. Youssef ElNaggar</a></p>
+  </footer>
+  <div class="status-message" id="status-message" role="status" aria-live="polite"></div>
+</body>
+</html>
