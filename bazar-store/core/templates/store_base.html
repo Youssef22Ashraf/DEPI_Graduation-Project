@@ -18,7 +18,6 @@
       {% endfor %}
       <a href="{{ url_for('cart_page') }}" {% if active_nav == 'cart' %}aria-current="page"{% endif %}>Cart <span class="cart-count" id="cart-count" aria-label="0 items in cart">0</span></a>
       <a href="{{ url_for('orders_page') }}" {% if active_nav == 'orders' %}aria-current="page"{% endif %}>Order history</a>
-      <a href="{{ url_for('index') }}#about">About</a>
     </nav>
   </header>
   <main id="main-content">
