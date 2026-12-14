@@ -1,5 +1,6 @@
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
+import os
 import re
 import uuid
 
@@ -11,7 +12,11 @@ from db import database_connection
 
 load_dotenv(Path(__file__).resolve().parents[2] / ".env.development.local")
 
-app = Flask(__name__, template_folder="templates", static_folder="static")
+app = Flask(
+    __name__,
+    template_folder="templates",
+    static_folder=None if os.getenv("VERCEL") else "static",
+)
 
 EMAIL_PATTERN = re.compile(r"^[^\s@]+@[^\s@]+\.[^\s@]+$")
 PAYMENT_METHODS = {"cash_on_delivery", "bank_transfer"}
