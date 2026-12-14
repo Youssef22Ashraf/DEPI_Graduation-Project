@@ -238,7 +238,7 @@ async function displayPurchaseHistory(data) {
  * @param {number} duration - How long to show the toast in milliseconds
  * @returns {HTMLElement} - The toast container element
  */
-function showToast(message, type = "success", duration = 3000) {
+function showHistoryToast(message, type = "success", duration = 3000) {
   // Use the global showToast function if available
   if (window.showToast) {
     return window.showToast(message, type, duration)
@@ -283,7 +283,7 @@ function showToast(message, type = "success", duration = 3000) {
 // Export functions for use in other scripts
 window.historyModule = {
   showPurchaseHistory,
-  showToast,
+  showToast: showHistoryToast,
 }
 
 // Declare bootstrap variable to avoid undefined error
