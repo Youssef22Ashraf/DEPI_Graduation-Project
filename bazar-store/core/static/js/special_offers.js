@@ -78,7 +78,7 @@ function addToCart(book) {
   saveCartToLocalStorage()
   updateCartDisplay()
   updateCartBadge()
-  showToast("Book added to cart!", "success")
+  showOfferToast("Book added to cart!", "success")
 }
 
 /**
@@ -90,7 +90,7 @@ function removeFromCart(index) {
   saveCartToLocalStorage()
   updateCartDisplay()
   updateCartBadge()
-  showToast("Book removed from cart", "info")
+  showOfferToast("Book removed from cart", "info")
 }
 
 /**
@@ -101,7 +101,7 @@ function clearCart() {
   saveCartToLocalStorage()
   updateCartDisplay()
   updateCartBadge()
-  showToast("Cart cleared", "info")
+  showOfferToast("Cart cleared", "info")
 }
 
 /**
@@ -244,7 +244,7 @@ function updateCartDisplay() {
  */
 function checkout() {
   if (cartItems.length === 0) {
-    showToast("Your cart is empty. Please add items before checkout.", "danger", 5000)
+    showOfferToast("Your cart is empty. Please add items before checkout.", "danger", 5000)
     return
   }
 
@@ -305,7 +305,7 @@ function checkout() {
     if (invalidFields.length > 0) {
       invalidFields[0].focus()
     }
-    showToast("Please correct the highlighted fields before proceeding", "danger", 5000)
+    showOfferToast("Please correct the highlighted fields before proceeding", "danger", 5000)
     return
   }
 
@@ -508,7 +508,7 @@ function handlePurchaseResults(results) {
 
     successModal.show()
 
-    showToast(`Successfully purchased ${successfulPurchases.length} item(s)!`, "success", 5000)
+    showOfferToast(`Successfully purchased ${successfulPurchases.length} item(s)!`, "success", 5000)
   }
 
   if (failedPurchases.length > 0) {
@@ -585,7 +585,7 @@ function displaySpecialOffers() {
  * @param {number} duration - How long to show the toast in milliseconds
  * @returns {HTMLElement} - The toast container element
  */
-function showToast(message, type = "success", duration = 3000) {
+function showOfferToast(message, type = "success", duration = 3000) {
   // Use the showToast function from main.js if available
   if (window.showToast) {
     return window.showToast(message, type, duration)
@@ -665,6 +665,6 @@ window.clearCart = clearCart
 window.checkout = checkout
 window.getCartItems = getCartItems
 window.updateCartDisplay = updateCartDisplay
-window.showToast = showToast
+
 window.updateCartBadge = updateCartBadge
 window.resetUIState = resetUIState // Export the resetUIState function for use in other scripts
