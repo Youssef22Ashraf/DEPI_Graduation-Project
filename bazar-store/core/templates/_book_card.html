@@ -1,0 +1,13 @@
+<article class="book-card">
+  <a class="book-card-link" href="{{ url_for('book_page', book_id=book.id) }}">
+    <span class="book-topic">{{ book.topic }}</span>
+    <h3>{{ book.title }}</h3>
+    <p class="book-author">{{ book.author }}</p>
+    <p class="book-description">{{ book.description|truncate(145, true, '…') }}</p>
+  </a>
+  <div class="book-card-bottom">
+    <span class="book-price">${{ '%.2f'|format(book.price) }}</span>
+    <span class="stock-note">{% if book.quantity > 0 %}{{ book.quantity }} available{% else %}Out of stock{% endif %}</span>
+  </div>
+  <a class="text-link" href="{{ url_for('book_page', book_id=book.id) }}">View book <span aria-hidden="true">→</span></a>
+</article>

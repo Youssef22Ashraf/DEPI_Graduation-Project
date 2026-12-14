@@ -1,0 +1,40 @@
+{% extends "store_base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">A bookstore for curious minds</p>
+    <h1>Books that make<br>complex things clear.</h1>
+    <p class="hero-intro">Explore trusted technical and academic titles, selected for readers who want to go deeper.</p>
+    <form class="search-form" action="{{ url_for('index') }}" method="get" role="search">
+      <label class="sr-only" for="book-search">Search books</label>
+      <input id="book-search" name="q" type="search" value="{{ query }}" placeholder="Search titles, authors, subjects">
+      <button type="submit">Search</button>
+    </form>
+    {% if categories %}
+    <div class="category-shortcuts" aria-label="Browse by subject">
+      {% for item in categories %}<a href="{{ url_for('category_page', category_slug=item.slug) }}">{{ item.name }}</a>{% endfor %}
+    </div>
+    {% endif %}
+  </div>
+  <div class="hero-image-wrap">
+    <img src="{{ url_for('static', filename='images/bazar-books-hero.png') }}" alt="A thoughtful stack of technical books beside a reading lamp" width="1200" height="800">
+    <span class="image-caption">Make room for a new idea.</span>
+  </div>
+</section>
+<section class="catalog-section" aria-labelledby="catalog-heading">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">The shelves</p>
+      <h2 id="catalog-heading">{% if query %}Search results{% else %}Browse the collection{% endif %}</h2>
+    </div>
+    <span class="result-count">{{ books|length }} title{% if books|length != 1 %}s{% endif %}</span>
+  </div>
+  {% if books %}
+  <div class="book-grid">
+    {% for book in books %}{% include "_book_card.html" %}{% endfor %}
+  </div>
+  {% else %}
+  <p class="empty-state">No books match that search. Try another title, author, or subject.</p>
+  {% endif %}
+</section>
+{% endblock %}

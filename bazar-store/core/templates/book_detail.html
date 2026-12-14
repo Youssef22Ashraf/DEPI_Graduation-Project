@@ -1,0 +1,22 @@
+{% extends "store_base.html" %}
+{% block content %}
+<section class="detail-page">
+  <a class="back-link" href="{{ url_for('category_page', category_slug=active_nav) }}">← {{ book.topic }}</a>
+  <div class="detail-layout">
+    <div class="detail-cover" aria-hidden="true"><span>{{ book.topic }}</span><strong>{{ book.title }}</strong><small>{{ book.author }}</small></div>
+    <div class="detail-copy">
+      <p class="eyebrow">{{ book.topic }}</p>
+      <h1>{{ book.title }}</h1>
+      <p class="detail-author">By {{ book.author }}</p>
+      <p class="detail-description">{{ book.description }}</p>
+      <p class="detail-price">${{ '%.2f'|format(book.price) }}</p>
+      <p class="availability">{% if book.quantity > 0 %}{{ book.quantity }} in stock{% else %}Currently out of stock{% endif %}</p>
+      <div class="detail-actions">
+        <button type="button" class="primary-button" data-add-item="{{ book.id }}" {% if book.quantity <= 0 %}disabled{% endif %}>Add to cart</button>
+        <a class="text-link" href="{{ url_for('cart_page') }}">View cart</a>
+      </div>
+      <p class="payment-note">Orders are recorded securely; payment is collected offline using your selected method.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}
