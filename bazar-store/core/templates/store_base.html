@@ -18,6 +18,7 @@
       {% endfor %}
       <a href="{{ url_for('cart_page') }}" {% if active_nav == 'cart' %}aria-current="page"{% endif %}>Cart <span class="cart-count" id="cart-count" aria-label="0 items in cart">0</span></a>
       <a href="{{ url_for('orders_page') }}" {% if active_nav == 'orders' %}aria-current="page"{% endif %}>Order history</a>
+      <a href="{{ url_for('index') }}#about">About</a>
     </nav>
   </header>
   <main id="main-content">
@@ -27,7 +28,7 @@
     <a class="brand brand-footer" href="{{ url_for('index') }}">bazar<span>.books</span></a>
     <p>Good books for people who like to understand how things work.</p>
     <a href="{{ url_for('orders_page') }}">Find an order</a>
-    <p class="creator-credit">Built by <a href="https://github.com/Youssef22Ashraf" target="_blank" rel="noopener noreferrer">Youssef Ashraf ElNaggar | DevOps &amp; Cloud Infrastructure Engineer</a></p>
+    <p class="creator-credit">Built by <a href="https://portfolio-five-rosy-60.vercel.app" target="_blank" rel="noopener noreferrer">Eng. Youssef ElNaggar</a></p>
   </footer>
   <div class="status-message" id="status-message" role="status" aria-live="polite"></div>
 </body>
